@@ -2,9 +2,7 @@
 
 **Intelligent Cloud Monitoring. Faster Incident Resolution.**
 
-<!-- LIVE-DEMO-STATUS: pending verification. Coordinator: replace the next
-     line only after the GitHub Pages deployment is verified live. -->
-- **Live Demo:** _pending verification_ (expected: https://honeyyy17.github.io/CloudOPsAI/ — not yet confirmed live)
+- **Live Demo:** https://honeyyy17.github.io/CloudOPsAI/
 - **Repository:** https://github.com/Honeyyy17/CloudOPsAI
 - **API Docs:** Swagger UI at `/docs` on a running backend (local: http://localhost:8000/docs)
 
