@@ -1,0 +1,20 @@
+# Example only — requires an ingress controller (e.g. `minikube addons
+# enable ingress`). Adjust the host; do not expose publicly without TLS/auth.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cloudops-ai
+  namespace: cloudops-ai
+spec:
+  rules:
+    - host: cloudops.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: {name: backend, port: {number: 8000}}
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: frontend, port: {number: 80}}

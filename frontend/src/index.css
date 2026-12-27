@@ -1,0 +1,22 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+* { scrollbar-width: thin; scrollbar-color: #26334d transparent; }
+body { @apply bg-ink text-slate-100 antialiased; font-family: Inter, ui-sans-system, system-ui, sans-serif; }
+::selection { background: rgba(34,211,238,.35); }
+.card { @apply rounded-2xl border border-line bg-panel/80 shadow-card backdrop-blur; }
+.input { @apply w-full rounded-xl border border-line bg-slate-950/60 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-primary { @apply btn bg-cyan-400 text-slate-950 hover:bg-cyan-300; }
+.btn-ghost { @apply btn border border-line bg-white/[.03] text-slate-200 hover:bg-white/[.07]; }
+.btn-danger { @apply btn border border-rose-400/30 bg-rose-400/10 text-rose-200 hover:bg-rose-400/20; }
+.label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400; }
+th { @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-400; }
+td { @apply px-4 py-3 text-sm text-slate-200; }
+@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.35} }
+.live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+@media print {
+  aside, .no-print { display: none !important; }
+  body { background: #fff !important; color: #111 !important; }
+  main { margin: 0 !important; padding: 16px !important; }
+  .card { background:#fff !important; border-color:#ddd !important; color:#111 !important; box-shadow:none !important; }
+  .card * { color:#111 !important; }
+}

@@ -1,0 +1,38 @@
+# CloudOps AI — Render Blueprint (free tier).
+#
+# IMPORTANT: this file only describes the service. You must create your OWN
+# free Render account (render.com) and connect this repository yourself;
+# nothing here signs you up or bills you. The free plan needs no payment
+# method for a single free web service, but free services sleep when idle
+# (cold starts of ~30-60s) and have an ephemeral filesystem, so the default
+# SQLite database resets on redeploy/restart. See docs/deployment.md.
+services:
+  - type: web
+    name: cloudops-ai-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        # Ephemeral SQLite on free tier. For persistence, provision your own
+        # free Postgres (e.g. Neon/Supabase free tier) and paste its URL in
+        # the Render dashboard instead — never commit a real URL here.
+        value: sqlite:////app/data/cloudops.db
+      - key: CORS_ORIGINS
+        # GitHub Pages origin + local dev. Adjust if your Pages URL differs.
+        value: https://honeyyy17.github.io,http://localhost:5173,http://localhost:8080
+      - key: DEMO_MODE
+        value: "true"
+      - key: KUBERNETES_ENABLED
+        value: "false"
+      - key: ALLOW_PRIVATE_HEALTHCHECKS
+        value: "false"
+      # Ollama is local-only and not deployed here; the backend falls back
+      # to rule-based analysis automatically. These are set only so the
+      # configuration surface is explicit.
+      - key: OLLAMA_BASE_URL
+        value: http://localhost:11434
+      - key: OLLAMA_MODEL
+        value: llama3.1

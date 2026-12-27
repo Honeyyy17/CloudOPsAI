@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudops-ai-config
+  namespace: cloudops-ai
+data:
+  DATABASE_URL: "sqlite:////app/data/cloudops.db"
+  CORS_ORIGINS: "http://localhost:8080,http://localhost:5173"
+  OLLAMA_BASE_URL: "http://localhost:11434"
+  OLLAMA_MODEL: "llama3.1"
+  KUBERNETES_ENABLED: "true"
+  ALLOW_PRIVATE_HEALTHCHECKS: "false"
+  DEMO_MODE: "true"
